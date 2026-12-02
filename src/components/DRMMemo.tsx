@@ -283,7 +283,7 @@ export const DRMMemo: React.FC<DRMMemoProps> = ({
                   <td className="border-r border-black px-3 py-2 font-black uppercase text-sm sm:text-[15px] print:text-[14.5px]">
                     RURAL INCOME
                   </td>
-                  <td className="px-3 py-2 text-center font-mono font-black text-[15px] sm:text-base print:text-[15.5px] tabular-nums">
+                  <td className="px-3 py-2 text-center font-mono font-black text-[18px] sm:text-[19px] print:text-[18.5px] tabular-nums">
                     {isPrintMode ? (
                       `${formatIndianInteger(record.ruralIncome)}/-`
                     ) : (
@@ -292,7 +292,7 @@ export const DRMMemo: React.FC<DRMMemoProps> = ({
                           type="number"
                           value={record.ruralIncome}
                           onChange={(e) => handleRuralChange(parseFloat(e.target.value))}
-                          className="w-28 sm:w-32 max-w-full min-w-0 text-right font-mono font-black text-[15px] sm:text-base bg-transparent hover:bg-slate-100 focus:bg-amber-100 rounded px-1 text-black"
+                          className="w-32 sm:w-36 max-w-full min-w-0 text-right font-mono font-black text-[18px] sm:text-[19px] bg-transparent hover:bg-slate-100 focus:bg-amber-100 rounded px-1 text-black"
                         />
                         <span className="shrink-0 font-black">/-</span>
                       </div>
@@ -312,7 +312,7 @@ export const DRMMemo: React.FC<DRMMemoProps> = ({
                       {row.label}
                     </td>
                     <td
-                      className={`px-3 py-2 text-center font-mono font-black text-[15px] sm:text-base print:text-[15.5px] tabular-nums ${
+                      className={`px-3 py-2 text-center font-mono font-black text-[18px] sm:text-[19px] print:text-[18.5px] tabular-nums ${
                         row.isNegative ? 'text-rose-800' : 'text-black'
                       }`}
                     >
@@ -345,7 +345,7 @@ export const DRMMemo: React.FC<DRMMemoProps> = ({
                         )}
                       </div>
                     </td>
-                    <td className="px-3 py-2 text-center font-mono font-black text-[15px] sm:text-base print:text-[15.5px] tabular-nums text-blue-950">
+                    <td className="px-3 py-2 text-center font-mono font-black text-[18px] sm:text-[19px] print:text-[18.5px] tabular-nums text-blue-950">
                       {isPrintMode ? (
                         g12Amt > 0 ? `${formatIndianInteger(g12Amt)}/-` : ''
                       ) : (
@@ -355,7 +355,7 @@ export const DRMMemo: React.FC<DRMMemoProps> = ({
                             value={g12Amt === 0 ? '' : g12Amt}
                             placeholder="0"
                             onChange={(e) => handleG12AmountChange(parseFloat(e.target.value))}
-                            className="w-24 sm:w-28 max-w-full min-w-0 text-right font-mono font-black text-[15px] sm:text-base bg-transparent hover:bg-slate-100 focus:bg-amber-100 rounded px-1 text-blue-900"
+                            className="w-28 sm:w-32 max-w-full min-w-0 text-right font-mono font-black text-[18px] sm:text-[19px] bg-transparent hover:bg-slate-100 focus:bg-amber-100 rounded px-1 text-blue-900"
                           />
                           <span className="shrink-0 font-black">/-</span>
                         </div>
@@ -395,7 +395,7 @@ export const DRMMemo: React.FC<DRMMemoProps> = ({
                   >
                     TOTAL
                   </td>
-                  <td className="px-3 py-2 text-center font-mono font-black text-base sm:text-lg print:text-[16px] tabular-nums text-black">
+                  <td className="px-3 py-2 text-center font-mono font-black text-[19px] sm:text-[21px] print:text-[20px] tabular-nums text-black">
                     {formatIndianInteger(totalAmount)}/-
                   </td>
                 </tr>
@@ -463,7 +463,7 @@ export const DRMMemo: React.FC<DRMMemoProps> = ({
                     </td>
 
                     {/* 3rd box: Amount */}
-                    <td className="border-r-[1.5px] border-black px-2 py-1 text-center font-mono font-black text-sm sm:text-[15px] print:text-[14.5px] tabular-nums">
+                    <td className="border-r-[1.5px] border-black px-2 py-1 text-center font-mono font-black text-[16px] sm:text-[17px] print:text-[16.5px] tabular-nums">
                       {isPrintMode ? (
                         hasAnyValue && row.amount.trim() ? formatDetailAmountForPrint(row.amount) : ''
                       ) : (
@@ -474,7 +474,7 @@ export const DRMMemo: React.FC<DRMMemoProps> = ({
                             value={row.amount}
                             onChange={(e) => handleG12DetailChange(rIdx, 'amount', e.target.value)}
                             placeholder={rIdx === 0 ? 'રકમ (2000)' : ''}
-                            className="w-full min-w-0 text-center font-mono font-black text-sm sm:text-[15px] text-black bg-transparent hover:bg-slate-100 focus:bg-amber-100 focus:outline-none rounded px-1 placeholder:text-slate-400 placeholder:font-normal placeholder:text-xs print:placeholder-transparent"
+                            className="w-full min-w-0 text-center font-mono font-black text-[16px] sm:text-[17px] text-black bg-transparent hover:bg-slate-100 focus:bg-amber-100 focus:outline-none rounded px-1 placeholder:text-slate-400 placeholder:font-normal placeholder:text-xs print:placeholder-transparent"
                           />
                           {row.amount.trim() && !row.amount.trim().endsWith('/-') && (
                             <span className="shrink-0 font-black">/-</span>

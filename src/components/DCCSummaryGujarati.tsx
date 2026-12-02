@@ -120,7 +120,6 @@ export const DCCSummaryGujarati: React.FC<DCCSummaryGujaratiProps> = ({
                           type="number"
                           value={item.amount === 0 ? '' : item.amount}
                           onChange={(e) => handleIncomeChange(idx, parseFloat(e.target.value))}
-                          placeholder="-"
                           className="w-full text-right font-mono font-bold text-xs bg-transparent hover:bg-white focus:bg-amber-100 rounded px-1 py-1.5 focus:outline-none tabular-nums"
                         />
                       )}
@@ -160,24 +159,24 @@ export const DCCSummaryGujarati: React.FC<DCCSummaryGujaratiProps> = ({
                   <tbody>
                     {record.gujaratiDeductions.map((item, idx) => (
                       <tr key={item.id || idx} className="border-b border-black hover:bg-amber-50/50">
-                        <td className="border-r border-black py-2.5 print:py-[8.5px] px-0.5 text-center font-mono text-[11px] print:text-[12.5px] text-black">
+                        <td className="border-r border-black py-2 print:py-[5.5px] px-0.5 text-center font-mono text-[11px] print:text-[12.5px] text-black">
                           {idx + 1}
                         </td>
-                        <td className="border-r border-black py-2.5 print:py-[8.5px] px-0.5 text-center font-mono font-bold text-xs print:text-[13px]">
+                        <td className="border-r border-black py-2 print:py-[5.5px] px-0.5 text-center font-mono font-bold text-xs print:text-[13px]">
                           {item.headNo || '-'}
                         </td>
-                        <td className="border-r border-black py-2.5 print:py-[8.5px] px-1.5 text-xs print:text-[13.5px] font-semibold text-black break-words">
+                        <td className="border-r border-black py-2 print:py-[5.5px] px-1.5 text-xs print:text-[13.5px] font-semibold text-black break-words">
                           {item.titleGu}
                         </td>
                         <td className="py-0 px-1.5 pr-2.5 print:pr-3 text-right">
                           {isPrintMode ? (
                             <span className="font-mono font-bold text-xs print:text-[14px] tabular-nums">
-                              {item.amount > 0 ? formatIndianInteger(item.amount) : '0'}
+                              {item.amount > 0 ? formatIndianInteger(item.amount) : ''}
                             </span>
                           ) : (
                             <input
                               type="number"
-                              value={item.amount === 0 ? '0' : item.amount}
+                              value={item.amount === 0 ? '' : item.amount}
                               onChange={(e) => handleDeductionChange(idx, parseFloat(e.target.value))}
                               className="w-full text-right font-mono font-bold text-xs bg-transparent hover:bg-white focus:bg-amber-100 rounded px-1 py-1.5 focus:outline-none tabular-nums"
                             />
@@ -189,7 +188,7 @@ export const DCCSummaryGujarati: React.FC<DCCSummaryGujaratiProps> = ({
                 </table>
 
                 {/* Total Deductions: બ. કુલ કપાત (બ) */}
-                <div className="flex items-center justify-between px-3 pr-3.5 py-2 print:py-2.5 print:px-3 print:pr-3.5 bg-slate-100 border-b-2 border-t border-black font-bold text-xs sm:text-sm print:text-[15px]">
+                <div className="flex items-center justify-between px-3 pr-3.5 py-2 print:py-1.5 print:px-3 print:pr-3.5 bg-slate-100 border-b-2 border-t border-black font-bold text-xs sm:text-sm print:text-[14.5px]">
                   <div className="flex items-center gap-2">
                     <span className="w-5 h-5 print:w-6 print:h-6 rounded-full bg-slate-700 text-white flex items-center justify-center text-xs print:text-sm">
                       બ
@@ -204,29 +203,31 @@ export const DCCSummaryGujarati: React.FC<DCCSummaryGujaratiProps> = ({
 
               {/* અન્ય આવક (Other Income Section) */}
               <div className="border-b-2 border-black print:flex-1 print:flex print:flex-col">
-                <div className="bg-slate-50 font-bold px-3 py-1.5 print:py-2 border-b border-black text-xs print:text-[13.5px]">
+                <div className="bg-slate-50 font-bold px-3 py-1.5 print:py-1.5 border-b border-black text-xs print:text-[13px]">
                   અન્ય આવક (Other Income)
                 </div>
-                <table className="w-full table-fixed text-xs print:text-[13.5px] print:flex-1 print:h-full">
+                <table className="w-full table-fixed text-xs print:text-[13px] print:flex-1 print:h-full">
                   <tbody>
                     {record.gujaratiOtherIncomes.map((item, idx) => (
                       <tr key={item.id || idx} className="border-b border-black">
-                        <td className="w-7 print:w-8 border-r border-black py-2 print:py-[7.5px] px-0.5 text-center font-mono text-[11px] print:text-[12.5px]">
+                        <td className="w-7 print:w-8 border-r border-black py-1.5 print:py-[5.5px] px-0.5 text-center font-mono text-[11px] print:text-[12.5px]">
                           {idx + 1}
                         </td>
-                        <td className="w-14 print:w-16 border-r border-black py-2 print:py-[7.5px] px-0.5 text-center font-mono font-bold text-xs print:text-[13px]">
+                        <td className="w-14 print:w-16 border-r border-black py-1.5 print:py-[5.5px] px-0.5 text-center font-mono font-bold text-xs print:text-[13px]">
                           {item.headNo || '-'}
                         </td>
-                        <td className="border-r border-black py-2 print:py-[7.5px] px-1.5 text-xs print:text-[13.5px] font-semibold text-black break-words">
+                        <td className="border-r border-black py-1.5 print:py-[5.5px] px-1.5 text-xs print:text-[13px] font-semibold text-black break-words">
                           {item.titleGu}
                         </td>
                         <td className="w-20 sm:w-24 print:w-24 py-0 px-1.5 pr-2.5 print:pr-3 text-right">
                           {isPrintMode ? (
-                            <span className="font-mono font-bold text-xs print:text-[14px]">{item.amount || '0'}</span>
+                            <span className="font-mono font-bold text-xs print:text-[14px]">
+                              {item.amount > 0 ? formatIndianInteger(item.amount) : ''}
+                            </span>
                           ) : (
                             <input
                               type="number"
-                              value={item.amount === 0 ? '0' : item.amount}
+                              value={item.amount === 0 ? '' : item.amount}
                               onChange={(e) => handleOtherIncomeChange(idx, parseFloat(e.target.value))}
                               className="w-full text-right font-mono font-bold text-xs bg-transparent hover:bg-white focus:bg-amber-100 rounded px-1 py-1 focus:outline-none"
                             />
@@ -236,54 +237,54 @@ export const DCCSummaryGujarati: React.FC<DCCSummaryGujaratiProps> = ({
                     ))}
                   </tbody>
                 </table>
-                <div className="flex items-center justify-between px-3 pr-3.5 py-2 print:py-2.5 print:px-3 print:pr-3.5 bg-slate-100 font-bold text-xs print:text-[14.5px]">
+                <div className="flex items-center justify-between px-3 pr-3.5 py-2 print:py-1.5 print:px-3 print:pr-3.5 bg-slate-100 font-bold text-xs print:text-[14px]">
                   <div className="flex items-center gap-2">
                     <span className="w-4 h-4 print:w-5 print:h-5 rounded-full bg-slate-600 text-white flex items-center justify-center text-[10px] print:text-xs">
                       ક
                     </span>
                     <span>કુલ અન્ય આવક (ક)</span>
                   </div>
-                  <span className="font-mono font-bold print:text-lg">{formatIndianInteger(totals.totalC)}</span>
+                  <span className="font-mono font-bold print:text-base">{formatIndianInteger(totals.totalC)}</span>
                 </div>
               </div>
 
               {/* Net Bank Remittance: બેંકમાં જમાં કરાવેલ ડી.સી.સી. તથા ડી.આર.એમ. ની આવક (અ - બ + ક) */}
-              <div className="p-3 pr-3.5 print:p-3.5 print:pr-4 bg-amber-50 border-b-2 border-black">
-                <div className="text-xs print:text-[13.5px] font-bold text-slate-800 mb-1">
+              <div className="p-2.5 pr-3.5 print:p-2.5 print:pr-3.5 bg-amber-50 border-b-2 border-black">
+                <div className="text-xs print:text-[13px] font-bold text-slate-800 mb-0.5">
                   બેંકમાં જમાં કરાવેલ ડી.સી.સી. તથા ડી.આર.એમ. ની આવક (અ - બ + ક)
                 </div>
                 <div className="text-right">
-                  <span className="font-mono font-extrabold text-lg sm:text-xl print:text-2xl text-red-700 tabular-nums">
+                  <span className="font-mono font-extrabold text-lg sm:text-xl print:text-[21px] text-red-700 tabular-nums">
                     ₹ {formatIndianInteger(totals.netBankRemittance)}
                   </span>
                 </div>
               </div>
             </div>
 
-            {/* DRM Slip Breakdown Table (Exact match to Photo 1 bottom right sticker) */}
-            <div className="p-3 pr-3.5 print:p-3.5 print:pr-4 bg-white">
-              <div className="border-2 border-black rounded-lg p-2.5 print:p-3.5 max-w-xs print:max-w-[320px] w-full ml-auto bg-slate-50 shadow-xs text-xs print:text-[13.5px]">
-                <div className="text-center font-bold border-b border-black pb-1 mb-1.5 text-xs print:text-[14px]">
+            {/* DRM Slip Breakdown Table (Compact so all rows + TOTAL fit cleanly) */}
+            <div className="p-2.5 pr-3 print:p-2 print:pr-3 bg-white">
+              <div className="border-2 border-black rounded-lg p-2 print:p-2 max-w-[270px] print:max-w-[265px] w-full ml-auto bg-slate-50 shadow-xs text-[11.5px] print:text-[12px] leading-tight">
+                <div className="text-center font-bold border-b border-black pb-0.5 mb-1 text-xs print:text-[12.5px]">
                   ડી.આર.એમ. સ્લિપ તાળો (DRM Slip)
                 </div>
-                <div className="space-y-1.5 print:space-y-2 text-xs print:text-[13.5px] font-mono">
+                <div className="space-y-1 print:space-y-[3px] text-[11.5px] print:text-[12px] font-mono">
                   <div className="flex justify-between items-center">
                     <span className="font-bold text-black font-sans">P.O.S</span>
                     {isPrintMode ? (
-                      <span className="font-bold">{formatIndianInteger(drmSlipValues.pos)}</span>
+                      <span className="font-bold">{drmSlipValues.pos > 0 ? formatIndianInteger(drmSlipValues.pos) : ''}</span>
                     ) : (
                       <input
                         type="number"
-                        value={record.drmSlip.pos}
+                        value={record.drmSlip.pos === 0 ? '' : record.drmSlip.pos}
                         onChange={(e) => handleDRMSlipChange('pos', parseFloat(e.target.value))}
-                        className="w-24 text-right font-bold bg-white border border-slate-300 rounded px-1"
+                        className="w-24 text-right font-bold bg-white border border-slate-300 rounded px-1 py-0.5 text-[11.5px]"
                       />
                     )}
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="font-bold text-black font-sans">DRM</span>
                     {isPrintMode ? (
-                      <span className="font-bold">{drmSlipValues.drm ? formatIndianInteger(drmSlipValues.drm) : ''}</span>
+                      <span className="font-bold">{drmSlipValues.drm > 0 ? formatIndianInteger(drmSlipValues.drm) : ''}</span>
                     ) : (
                       <input
                         type="number"
@@ -291,63 +292,63 @@ export const DCCSummaryGujarati: React.FC<DCCSummaryGujaratiProps> = ({
                         placeholder="રજાનું DRM"
                         title="જો અગાઉ રજા હોય અને બેંકમાં રકમ ના ભરી શકાઈ હોય તો તે DRM રકમ અહીં લખો"
                         onChange={(e) => handleDRMSlipChange('drm', parseFloat(e.target.value))}
-                        className="w-24 text-right font-bold bg-white border border-slate-300 rounded px-1 placeholder:text-[10px] placeholder:text-slate-400 placeholder:font-normal focus:bg-amber-50"
+                        className="w-24 text-right font-bold bg-white border border-slate-300 rounded px-1 py-0.5 text-[11.5px] placeholder:text-[10px] placeholder:text-slate-400 placeholder:font-normal focus:bg-amber-50"
                       />
                     )}
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="font-bold text-black font-sans">G12</span>
                     {isPrintMode ? (
-                      <span className="font-bold">{drmSlipValues.g12}</span>
+                      <span className="font-bold">{drmSlipValues.g12 > 0 ? formatIndianInteger(drmSlipValues.g12) : ''}</span>
                     ) : (
                       <input
                         type="number"
-                        value={record.drmSlip.g12}
+                        value={record.drmSlip.g12 === 0 ? '' : record.drmSlip.g12}
                         onChange={(e) => handleDRMSlipChange('g12', parseFloat(e.target.value))}
-                        className="w-24 text-right font-bold bg-white border border-slate-300 rounded px-1"
+                        className="w-24 text-right font-bold bg-white border border-slate-300 rounded px-1 py-0.5 text-[11.5px]"
                       />
                     )}
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="font-bold text-black font-sans">CC DIPODIT</span>
                     {isPrintMode ? (
-                      <span className="font-bold">{drmSlipValues.ccDeposit}</span>
+                      <span className="font-bold">{drmSlipValues.ccDeposit > 0 ? formatIndianInteger(drmSlipValues.ccDeposit) : ''}</span>
                     ) : (
                       <input
                         type="number"
-                        value={record.drmSlip.ccDeposit}
+                        value={record.drmSlip.ccDeposit === 0 ? '' : record.drmSlip.ccDeposit}
                         onChange={(e) => handleDRMSlipChange('ccDeposit', parseFloat(e.target.value))}
-                        className="w-24 text-right font-bold bg-white border border-slate-300 rounded px-1"
+                        className="w-24 text-right font-bold bg-white border border-slate-300 rounded px-1 py-0.5 text-[11.5px]"
                       />
                     )}
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="font-bold text-black font-sans">DIWALI EXT</span>
                     {isPrintMode ? (
-                      <span className="font-bold">{formatIndianInteger(drmSlipValues.diwaliExt)}</span>
+                      <span className="font-bold">{drmSlipValues.diwaliExt > 0 ? formatIndianInteger(drmSlipValues.diwaliExt) : ''}</span>
                     ) : (
                       <input
                         type="number"
-                        value={record.drmSlip.diwaliExt}
+                        value={record.drmSlip.diwaliExt === 0 ? '' : record.drmSlip.diwaliExt}
                         onChange={(e) => handleDRMSlipChange('diwaliExt', parseFloat(e.target.value))}
-                        className="w-24 text-right font-bold bg-white border border-slate-300 rounded px-1"
+                        className="w-24 text-right font-bold bg-white border border-slate-300 rounded px-1 py-0.5 text-[11.5px]"
                       />
                     )}
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="font-bold text-black font-sans">CC REFUND</span>
                     {isPrintMode ? (
-                      <span className="font-bold">{formatIndianInteger(drmSlipValues.ccRefund)}</span>
+                      <span className="font-bold">{drmSlipValues.ccRefund > 0 ? formatIndianInteger(drmSlipValues.ccRefund) : ''}</span>
                     ) : (
                       <input
                         type="number"
-                        value={record.drmSlip.ccRefund}
+                        value={record.drmSlip.ccRefund === 0 ? '' : record.drmSlip.ccRefund}
                         onChange={(e) => handleDRMSlipChange('ccRefund', parseFloat(e.target.value))}
-                        className="w-24 text-right font-bold bg-white border border-slate-300 rounded px-1"
+                        className="w-24 text-right font-bold bg-white border border-slate-300 rounded px-1 py-0.5 text-[11.5px]"
                       />
                     )}
                   </div>
-                  <div className="flex justify-between items-center border-t-2 border-black pt-1 text-sm print:text-base font-extrabold text-red-700">
+                  <div className="flex justify-between items-center border-t-2 border-black pt-0.5 mt-0.5 text-[13px] print:text-[13.5px] font-black text-red-700">
                     <span className="font-sans">TOTAL</span>
                     <span>{formatIndianInteger(drmSlipValues.total)}</span>
                   </div>
