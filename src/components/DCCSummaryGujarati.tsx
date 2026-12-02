@@ -159,13 +159,13 @@ export const DCCSummaryGujarati: React.FC<DCCSummaryGujaratiProps> = ({
                   <tbody>
                     {record.gujaratiDeductions.map((item, idx) => (
                       <tr key={item.id || idx} className="border-b border-black hover:bg-amber-50/50">
-                        <td className="border-r border-black py-2 print:py-[5.5px] px-0.5 text-center font-mono text-[11px] print:text-[12.5px] text-black">
+                        <td className="border-r border-black py-2.5 print:py-[8.5px] px-0.5 text-center font-mono text-[11px] print:text-[12.5px] text-black">
                           {idx + 1}
                         </td>
-                        <td className="border-r border-black py-2 print:py-[5.5px] px-0.5 text-center font-mono font-bold text-xs print:text-[13px]">
+                        <td className="border-r border-black py-2.5 print:py-[8.5px] px-0.5 text-center font-mono font-bold text-xs print:text-[13px]">
                           {item.headNo || '-'}
                         </td>
-                        <td className="border-r border-black py-2 print:py-[5.5px] px-1.5 text-xs print:text-[13.5px] font-semibold text-black break-words">
+                        <td className="border-r border-black py-2.5 print:py-[8.5px] px-1.5 text-xs print:text-[13.5px] font-semibold text-black break-words">
                           {item.titleGu}
                         </td>
                         <td className="py-0 px-1.5 pr-2.5 print:pr-3 text-right">
@@ -188,7 +188,7 @@ export const DCCSummaryGujarati: React.FC<DCCSummaryGujaratiProps> = ({
                 </table>
 
                 {/* Total Deductions: બ. કુલ કપાત (બ) */}
-                <div className="flex items-center justify-between px-3 pr-3.5 py-2 print:py-1.5 print:px-3 print:pr-3.5 bg-slate-100 border-b-2 border-t border-black font-bold text-xs sm:text-sm print:text-[14.5px]">
+                <div className="flex items-center justify-between px-3 pr-3.5 py-2 print:py-2.5 print:px-3 print:pr-3.5 bg-slate-100 border-b-2 border-t border-black font-bold text-xs sm:text-sm print:text-[15px]">
                   <div className="flex items-center gap-2">
                     <span className="w-5 h-5 print:w-6 print:h-6 rounded-full bg-slate-700 text-white flex items-center justify-center text-xs print:text-sm">
                       બ
@@ -203,20 +203,20 @@ export const DCCSummaryGujarati: React.FC<DCCSummaryGujaratiProps> = ({
 
               {/* અન્ય આવક (Other Income Section) */}
               <div className="border-b-2 border-black print:flex-1 print:flex print:flex-col">
-                <div className="bg-slate-50 font-bold px-3 py-1.5 print:py-1.5 border-b border-black text-xs print:text-[13px]">
+                <div className="bg-slate-50 font-bold px-3 py-1.5 print:py-2 border-b border-black text-xs print:text-[13.5px]">
                   અન્ય આવક (Other Income)
                 </div>
-                <table className="w-full table-fixed text-xs print:text-[13px] print:flex-1 print:h-full">
+                <table className="w-full table-fixed text-xs print:text-[13.5px] print:flex-1 print:h-full">
                   <tbody>
                     {record.gujaratiOtherIncomes.map((item, idx) => (
                       <tr key={item.id || idx} className="border-b border-black">
-                        <td className="w-7 print:w-8 border-r border-black py-1.5 print:py-[5.5px] px-0.5 text-center font-mono text-[11px] print:text-[12.5px]">
+                        <td className="w-7 print:w-8 border-r border-black py-2 print:py-[7.5px] px-0.5 text-center font-mono text-[11px] print:text-[12.5px]">
                           {idx + 1}
                         </td>
-                        <td className="w-14 print:w-16 border-r border-black py-1.5 print:py-[5.5px] px-0.5 text-center font-mono font-bold text-xs print:text-[13px]">
+                        <td className="w-14 print:w-16 border-r border-black py-2 print:py-[7.5px] px-0.5 text-center font-mono font-bold text-xs print:text-[13px]">
                           {item.headNo || '-'}
                         </td>
-                        <td className="border-r border-black py-1.5 print:py-[5.5px] px-1.5 text-xs print:text-[13px] font-semibold text-black break-words">
+                        <td className="border-r border-black py-2 print:py-[7.5px] px-1.5 text-xs print:text-[13.5px] font-semibold text-black break-words">
                           {item.titleGu}
                         </td>
                         <td className="w-20 sm:w-24 print:w-24 py-0 px-1.5 pr-2.5 print:pr-3 text-right">
@@ -237,24 +237,24 @@ export const DCCSummaryGujarati: React.FC<DCCSummaryGujaratiProps> = ({
                     ))}
                   </tbody>
                 </table>
-                <div className="flex items-center justify-between px-3 pr-3.5 py-2 print:py-1.5 print:px-3 print:pr-3.5 bg-slate-100 font-bold text-xs print:text-[14px]">
+                <div className="flex items-center justify-between px-3 pr-3.5 py-2 print:py-2.5 print:px-3 print:pr-3.5 bg-slate-100 font-bold text-xs print:text-[14.5px]">
                   <div className="flex items-center gap-2">
                     <span className="w-4 h-4 print:w-5 print:h-5 rounded-full bg-slate-600 text-white flex items-center justify-center text-[10px] print:text-xs">
                       ક
                     </span>
                     <span>કુલ અન્ય આવક (ક)</span>
                   </div>
-                  <span className="font-mono font-bold print:text-base">{formatIndianInteger(totals.totalC)}</span>
+                  <span className="font-mono font-bold print:text-lg">{formatIndianInteger(totals.totalC)}</span>
                 </div>
               </div>
 
               {/* Net Bank Remittance: બેંકમાં જમાં કરાવેલ ડી.સી.સી. તથા ડી.આર.એમ. ની આવક (અ - બ + ક) */}
-              <div className="p-2.5 pr-3.5 print:p-2.5 print:pr-3.5 bg-amber-50 border-b-2 border-black">
-                <div className="text-xs print:text-[13px] font-bold text-slate-800 mb-0.5">
+              <div className="p-3 pr-3.5 print:p-3.5 print:pr-4 bg-amber-50 border-b-2 border-black">
+                <div className="text-xs print:text-[13.5px] font-bold text-slate-800 mb-1">
                   બેંકમાં જમાં કરાવેલ ડી.સી.સી. તથા ડી.આર.એમ. ની આવક (અ - બ + ક)
                 </div>
                 <div className="text-right">
-                  <span className="font-mono font-extrabold text-lg sm:text-xl print:text-[21px] text-red-700 tabular-nums">
+                  <span className="font-mono font-extrabold text-lg sm:text-xl print:text-2xl text-red-700 tabular-nums">
                     ₹ {formatIndianInteger(totals.netBankRemittance)}
                   </span>
                 </div>
@@ -262,12 +262,12 @@ export const DCCSummaryGujarati: React.FC<DCCSummaryGujaratiProps> = ({
             </div>
 
             {/* DRM Slip Breakdown Table (Compact so all rows + TOTAL fit cleanly) */}
-            <div className="p-2.5 pr-3 print:p-2 print:pr-3 bg-white">
-              <div className="border-2 border-black rounded-lg p-2 print:p-2 max-w-[270px] print:max-w-[265px] w-full ml-auto bg-slate-50 shadow-xs text-[11.5px] print:text-[12px] leading-tight">
-                <div className="text-center font-bold border-b border-black pb-0.5 mb-1 text-xs print:text-[12.5px]">
+            <div className="p-2.5 pr-3 print:py-1.5 print:px-3 bg-white">
+              <div className="border-2 border-black rounded-lg p-2 print:px-2.5 print:py-1.5 max-w-[265px] print:max-w-[255px] w-full ml-auto bg-slate-50 shadow-xs text-[11.5px] print:text-[11.5px] leading-tight">
+                <div className="text-center font-bold border-b border-black pb-0.5 mb-1 print:mb-0.5 text-xs print:text-[12px]">
                   ડી.આર.એમ. સ્લિપ તાળો (DRM Slip)
                 </div>
-                <div className="space-y-1 print:space-y-[3px] text-[11.5px] print:text-[12px] font-mono">
+                <div className="space-y-1 print:space-y-[2px] text-[11.5px] print:text-[11.5px] font-mono">
                   <div className="flex justify-between items-center">
                     <span className="font-bold text-black font-sans">P.O.S</span>
                     {isPrintMode ? (

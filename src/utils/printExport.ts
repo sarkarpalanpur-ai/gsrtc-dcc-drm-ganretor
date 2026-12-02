@@ -327,50 +327,50 @@ export function generatePrintableHtml(record: DCCRecord, mode: PrintMode): strin
                 </thead>
                 <tbody>
                   ${record.gujaratiDeductions.map((item, i) => `
-                    <tr style="height: 29px;">
-                      <td class="text-center font-mono" style="font-size: 12px; padding: 4px 2px;">${i + 1}</td>
-                      <td class="text-center font-mono font-bold" style="font-size: 12.5px; padding: 4px 2px;">${item.headNo || '-'}</td>
-                      <td style="font-size: 12.5px; font-weight: 600; padding: 4px 5px;">${item.titleGu}</td>
-                      <td class="text-right font-mono font-bold" style="font-size: 13px; padding: 4px 10px 4px 5px;">${item.amount > 0 ? formatIndianInteger(item.amount) : ''}</td>
+                    <tr style="height: 33px;">
+                      <td class="text-center font-mono" style="font-size: 12px; padding: 5.5px 2px;">${i + 1}</td>
+                      <td class="text-center font-mono font-bold" style="font-size: 12.5px; padding: 5.5px 2px;">${item.headNo || '-'}</td>
+                      <td style="font-size: 12.5px; font-weight: 600; padding: 5.5px 5px;">${item.titleGu}</td>
+                      <td class="text-right font-mono font-bold" style="font-size: 13px; padding: 5.5px 10px 5.5px 5px;">${item.amount > 0 ? formatIndianInteger(item.amount) : ''}</td>
                     </tr>
                   `).join('')}
                 </tbody>
               </table>
-              <div style="display: flex; justify-content: space-between; padding: 5px 10px 5px 8px; background: #f3f4f6; border-top: 1px solid #000; border-bottom: 2px solid #000; font-weight: bold; font-size: 13.5px;">
+              <div style="display: flex; justify-content: space-between; padding: 6px 10px 6px 8px; background: #f3f4f6; border-top: 1px solid #000; border-bottom: 2px solid #000; font-weight: bold; font-size: 13.5px;">
                 <span>બ. કુલ કપાત (બ)</span>
                 <span class="font-mono" style="font-size: 14.5px;">${formatIndianInteger(gujTotals.totalB)}</span>
               </div>
             </div>
 
             <div style="border-bottom: 2px solid #000;">
-              <div class="bg-gray-100 font-bold" style="padding: 4px 8px; font-size: 12.5px; border-bottom: 1px solid #000;">અન્ય આવક (Other Income)</div>
+              <div class="bg-gray-100 font-bold" style="padding: 5px 8px; font-size: 12.5px; border-bottom: 1px solid #000;">અન્ય આવક (Other Income)</div>
               <table>
                 ${record.gujaratiOtherIncomes.map((item, i) => `
-                  <tr style="height: 28px;">
-                    <td class="text-center font-mono" style="width: 26px; font-size: 12px; padding: 4px 2px;">${i + 1}</td>
-                    <td class="text-center font-mono font-bold" style="width: 54px; font-size: 12.5px; padding: 4px 2px;">${item.headNo || '-'}</td>
-                    <td style="font-size: 12.5px; font-weight: 600; padding: 4px 5px;">${item.titleGu}</td>
-                    <td class="text-right font-mono font-bold" style="width: 82px; font-size: 13px; padding: 4px 10px 4px 5px;">${item.amount > 0 ? formatIndianInteger(item.amount) : ''}</td>
+                  <tr style="height: 32px;">
+                    <td class="text-center font-mono" style="width: 26px; font-size: 12px; padding: 6px 2px;">${i + 1}</td>
+                    <td class="text-center font-mono font-bold" style="width: 54px; font-size: 12.5px; padding: 6px 2px;">${item.headNo || '-'}</td>
+                    <td style="font-size: 12.5px; font-weight: 600; padding: 6px 5px;">${item.titleGu}</td>
+                    <td class="text-right font-mono font-bold" style="width: 82px; font-size: 13px; padding: 6px 10px 6px 5px;">${item.amount > 0 ? formatIndianInteger(item.amount) : ''}</td>
                   </tr>
                 `).join('')}
               </table>
-              <div style="display: flex; justify-content: space-between; padding: 5px 10px 5px 8px; background: #f3f4f6; font-weight: bold; font-size: 13px; border-top: 1px solid #000;">
+              <div style="display: flex; justify-content: space-between; padding: 6px 10px 6px 8px; background: #f3f4f6; font-weight: bold; font-size: 13px; border-top: 1px solid #000;">
                 <span>ક. કુલ અન્ય આવક (ક)</span>
                 <span class="font-mono" style="font-size: 14px;">${formatIndianInteger(gujTotals.totalC)}</span>
               </div>
             </div>
 
-            <div style="padding: 9px 12px; background: #fef3c7; border-bottom: 2px solid #000;">
-              <div style="font-weight: 800; font-size: 12.5px; line-height: 1.3;">બેંકમાં જમાં કરાવેલ ડી.સી.સી. તથા ડી.આર.એમ. ની આવક (અ - બ + ક)</div>
-              <div style="text-align: right; font-size: 21px; font-weight: 900; color: #991b1b; margin-top: 2px;" class="font-mono">
+            <div style="padding: 12px 12px; background: #fef3c7; border-bottom: 2px solid #000;">
+              <div style="font-weight: 800; font-size: 12.5px; line-height: 1.35;">બેંકમાં જમાં કરાવેલ ડી.સી.સી. તથા ડી.આર.એમ. ની આવક (અ - બ + ક)</div>
+              <div style="text-align: right; font-size: 23px; font-weight: 900; color: #991b1b; margin-top: 3px;" class="font-mono">
                 ₹ ${formatIndianInteger(gujTotals.netBankRemittance)}
               </div>
             </div>
           </div>
 
-          <div style="padding: 6px 10px;">
-            <div style="border: 2px solid #000; border-radius: 6px; padding: 7px 11px; max-width: 265px; width: 100%; margin-left: auto; background: #f9fafb; font-size: 11.5px; line-height: 1.42;">
-              <div style="text-align: center; font-weight: bold; border-bottom: 1.5px solid #000; padding-bottom: 3px; margin-bottom: 4px; font-size: 12px;">
+          <div style="padding: 5px 10px;">
+            <div style="border: 2px solid #000; border-radius: 6px; padding: 6px 10px; max-width: 260px; width: 100%; margin-left: auto; background: #f9fafb; font-size: 11px; line-height: 1.36;">
+              <div style="text-align: center; font-weight: bold; border-bottom: 1.5px solid #000; padding-bottom: 2px; margin-bottom: 3px; font-size: 11.5px;">
                 ડી.આર.એમ. સ્લિપ તાળો (DRM Slip)
               </div>
               <div style="display: flex; justify-content: space-between;"><span>P.O.S</span><span class="font-mono font-bold">${record.drmSlip.pos > 0 ? formatIndianInteger(record.drmSlip.pos) : ''}</span></div>
@@ -379,7 +379,7 @@ export function generatePrintableHtml(record: DCCRecord, mode: PrintMode): strin
               <div style="display: flex; justify-content: space-between;"><span>CC DIPODIT</span><span class="font-mono font-bold">${record.drmSlip.ccDeposit > 0 ? formatIndianInteger(record.drmSlip.ccDeposit) : ''}</span></div>
               <div style="display: flex; justify-content: space-between;"><span>DIWALI EXT</span><span class="font-mono font-bold">${record.drmSlip.diwaliExt > 0 ? formatIndianInteger(record.drmSlip.diwaliExt) : ''}</span></div>
               <div style="display: flex; justify-content: space-between;"><span>CC REFUND</span><span class="font-mono font-bold">${record.drmSlip.ccRefund > 0 ? formatIndianInteger(record.drmSlip.ccRefund) : ''}</span></div>
-              <div style="display: flex; justify-content: space-between; border-top: 1.5px solid #000; margin-top: 4px; padding-top: 3px; font-weight: 900; color: #991b1b; font-size: 13px;">
+              <div style="display: flex; justify-content: space-between; border-top: 1.5px solid #000; margin-top: 3px; padding-top: 2px; font-weight: 900; color: #991b1b; font-size: 12.5px;">
                 <span>TOTAL</span><span class="font-mono">${formatIndianInteger(record.drmSlip.total)}</span>
               </div>
             </div>
