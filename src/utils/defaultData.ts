@@ -156,11 +156,13 @@ export function calculateGujaratiTotals(record: DCCRecord) {
   const totalA = record.gujaratiIncomes.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
   const totalB = record.gujaratiDeductions.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
   const totalC = record.gujaratiOtherIncomes.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
-  const netBankRemittance = totalA - totalB + totalC;
+  const drmAmount = Number(record.drmSlip?.drm) || 0;
+  const netBankRemittance = totalA - totalB + totalC + drmAmount;
   return {
     totalA,
     totalB,
     totalC,
+    drmAmount,
     netBankRemittance,
   };
 }

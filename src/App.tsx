@@ -252,14 +252,13 @@ export default function App() {
       }
 
       const gujTotals = calculateGujaratiTotals(updated);
-      const holidayDrm = Number(updated.drmSlip.drm) || 0;
       const g12FromOther = updated.gujaratiOtherIncomes.find((o) => o.headNo === '140')?.amount ?? updated.g12Amount;
       const netPosOnly = gujTotals.totalA - gujTotals.totalB;
       const updatedDrmSlip = {
         ...updated.drmSlip,
         pos: netPosOnly,
         g12: Number(g12FromOther) || 0,
-        total: gujTotals.netBankRemittance + holidayDrm,
+        total: gujTotals.netBankRemittance,
       };
       return {
         ...updated,
