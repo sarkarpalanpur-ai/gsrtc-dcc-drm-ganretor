@@ -102,3 +102,15 @@ export interface CashDenominationState {
   counts: Record<number, number>;
   coins: number;
 }
+
+export type AppTab = 'dcc-en' | 'dcc-gu' | 'drm' | 'denomination' | 'chart';
+
+export interface DateWiseChartRow {
+  date: string;       // DD/MM/YYYY
+  luggage: number;    // લગેજ (Head 105)
+  toll: number;       // ટોલટેક્ષ (Head 102 H)
+  divyang: number;    // દિવ્યાંગ (Head 102 G / 620 G)
+  dhaba: number;      // ધાબા કલેક્શન (Head 140 K)
+  updatedAt?: string;
+}
+

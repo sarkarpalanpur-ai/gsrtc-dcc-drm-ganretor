@@ -1,12 +1,12 @@
 import React from 'react';
 import { Camera, FileSpreadsheet, Printer, Save, RefreshCw, Calendar, Eye, Download } from 'lucide-react';
-import { DCCRecord } from '../types';
+import { DCCRecord, AppTab } from '../types';
 import { getYesterdayDateString, getTodayDateString } from '../utils/defaultData';
 
 interface HeaderProps {
   record: DCCRecord;
-  activeTab: 'dcc-en' | 'dcc-gu' | 'drm' | 'denomination';
-  setActiveTab: (tab: 'dcc-en' | 'dcc-gu' | 'drm' | 'denomination') => void;
+  activeTab: AppTab;
+  setActiveTab: (tab: AppTab) => void;
   onOpenScanner: () => void;
   onExportExcel: () => void;
   onPrint: () => void;
@@ -246,6 +246,18 @@ export const Header: React.FC<HeaderProps> = ({
           >
             <span className="w-2 h-2 rounded-full bg-purple-500"></span>
             4. કેશ ટેલી / નોટ ગણતરી (Denominations)
+          </button>
+
+          <button
+            onClick={() => setActiveTab('chart')}
+            className={`px-4 py-2 text-xs sm:text-sm font-medium rounded-t-lg transition flex items-center gap-2 whitespace-nowrap cursor-pointer font-gujarati ${
+              activeTab === 'chart'
+                ? 'bg-white text-slate-900 font-bold border-t-2 border-red-600 shadow'
+                : 'text-slate-300 hover:text-white hover:bg-slate-700/50'
+            }`}
+          >
+            <span className="w-2 h-2 rounded-full bg-teal-400"></span>
+            5. Page 4: તારીખ મુજબ ચાર્ટ (લગેજ/ટોલ/દિવ્યાંગ/ધાબા)
           </button>
         </div>
       </div>

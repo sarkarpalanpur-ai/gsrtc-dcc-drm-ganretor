@@ -3,16 +3,25 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
-import { DCCRecord } from './types';
+import React, { useState, useEffect, useRef } from 'react';
+import { DCCRecord, AppTab, DateWiseChartRow } from './types';
 import { createBlankRecord, calculateEnglishTotals, calculateGujaratiTotals, getYesterdayDateString } from './utils/defaultData';
 import { exportDCCAndDRMToExcel } from './utils/excelExport';
 import { autoMapEnglishToGujaratiAndDRM } from './utils/dccAutoMapper';
+import {
+  extractChartMetricsFromRecord,
+  loadSavedChartRows,
+  saveChartRows,
+  upsertRowFromDCC,
+  markDateDeletedInChart,
+  unmarkDateDeletedInChart,
+} from './utils/dateWiseChart';
 import { Header } from './components/Header';
 import { DCCSummaryEnglish } from './components/DCCSummaryEnglish';
 import { DCCSummaryGujarati } from './components/DCCSummaryGujarati';
 import { DRMMemo } from './components/DRMMemo';
 import { DenominationCalculator } from './components/DenominationCalculator';
+import { DateWiseChart } from './components/DateWiseChart';
 import { PhotoUploaderModal } from './components/PhotoUploaderModal';
 import { SourcePhotosViewerModal } from './components/SourcePhotosViewerModal';
 import { QuickEntryModal } from './components/QuickEntryModal';
@@ -70,7 +79,9 @@ export default function App() {
     return createBlankRecord(defaultCollDate);
   });
 
-  const [activeTab, setActiveTab] = useState<'dcc-en' | 'dcc-gu' | 'drm' | 'denomination'>('dcc-en');
+  const [activeTab, setActiveTab] = useState<AppTab>('dcc-en');
+  const [chartRows, setChartRows] = useState<DateWiseChartRow[]>(() => loadSavedChartRows());
+  const lastChartSigRef = useRef<string>('');
   const [isScannerOpen, setIsScannerOpen] = useState(false);
   const [isSourcePhotosOpen, setIsSourcePhotosOpen] = useState(false);
   const [isQuickEntryOpen, setIsQuickEntryOpen] = useState(false);
@@ -83,6 +94,23 @@ export default function App() {
       localStorage.setItem('gsrtc_current_record', JSON.stringify(record));
     } catch (e) {
       console.error(e);
+    }
+  }, [record]);
+
+  // Persist Page 4 date-wise chart rows
+  useEffect(() => {
+    saveChartRows(chartRows);
+  }, [chartRows]);
+
+  // Automatically sync current DCC Luggage, Toll, Divyang & Dhaba values into Page 4 Chart
+  useEffect(() => {
+    const metrics = extractChartMetricsFromRecord(record);
+    const total = metrics.luggage + metrics.toll + metrics.divyang + metrics.dhaba;
+    const sig = `${metrics.date}|${metrics.luggage}|${metrics.toll}|${metrics.divyang}|${metrics.dhaba}`;
+    if (total > 0 && sig !== lastChartSigRef.current) {
+      lastChartSigRef.current = sig;
+      unmarkDateDeletedInChart(metrics.date);
+      setChartRows((prev) => upsertRowFromDCC(prev, record));
     }
   }, [record]);
 
@@ -191,10 +219,10 @@ export default function App() {
     if (typeof window === 'undefined') return;
     const params = new URLSearchParams(window.location.search);
     const directPrint = params.get('directPrint');
-    const tabParam = params.get('tab') as 'dcc-en' | 'dcc-gu' | 'drm' | 'denomination' | null;
+    const tabParam = params.get('tab') as AppTab | null;
     const allParam = params.get('all');
 
-    if (tabParam && ['dcc-en', 'dcc-gu', 'drm', 'denomination'].includes(tabParam)) {
+    if (tabParam && ['dcc-en', 'dcc-gu', 'drm', 'denomination', 'chart'].includes(tabParam)) {
       setActiveTab(tabParam);
     }
 
@@ -209,10 +237,19 @@ export default function App() {
     try {
       const historyKey = `gsrtc_history_${record.date.replace(/\//g, '_')}`;
       localStorage.setItem(historyKey, JSON.stringify(record));
+      unmarkDateDeletedInChart(record.date);
+      setChartRows((prev) => upsertRowFromDCC(prev, record));
       showToast(`${record.date} નો રેકોર્ડ સુરક્ષિત સેવ થયો!`);
     } catch (err) {
       showToast('સેવ કરતી વખતે ત્રુટિ આવી');
     }
+  };
+
+  const handleChartRowsChange = (updated: DateWiseChartRow[], deletedDate?: string) => {
+    if (deletedDate) {
+      markDateDeletedInChart(deletedDate);
+    }
+    setChartRows(updated);
   };
 
   // Edits from English DCC Summary / Quick Entry -> auto-calculate Gujarati heads & DRM
@@ -594,6 +631,19 @@ export default function App() {
                 </div>
 
                 <DenominationCalculator record={record} />
+              </div>
+            )}
+
+            {/* Tab 5 (Page 4): Date-Wise Chart (Luggage, Toll, Divyang, Dhaba) */}
+            {activeTab === 'chart' && (
+              <div className="space-y-4 print:space-y-0 print:w-full">
+                <DateWiseChart
+                  record={record}
+                  rows={chartRows}
+                  onChangeRows={handleChartRowsChange}
+                  onPrint={handlePrint}
+                  isPrintMode={isSinglePrinting}
+                />
               </div>
             )}
           </>

@@ -1,13 +1,13 @@
 import React from 'react';
 import { X, Printer, ExternalLink, Download, FileSpreadsheet, CheckCircle2, AlertCircle, FileText } from 'lucide-react';
-import { DCCRecord } from '../types';
+import { DCCRecord, AppTab } from '../types';
 import { downloadPrintableHtml, PrintMode } from '../utils/printExport';
 
 interface PrintModalProps {
   isOpen: boolean;
   onClose: () => void;
   record: DCCRecord;
-  activeTab: 'dcc-en' | 'dcc-gu' | 'drm' | 'denomination';
+  activeTab: AppTab;
   isAllPages?: boolean;
   onDirectPrint: () => void;
   onExportExcel: () => void;
@@ -37,6 +37,7 @@ export const PrintModal: React.FC<PrintModalProps> = ({
     if (activeTab === 'dcc-en') return 'DCC Summary (કમ્પ્યુટર ફોર્મેટ)';
     if (activeTab === 'dcc-gu') return 'DCC Summary (ગુજરાતી પરંપરાગત પત્રક - ૧૦૧ A, ૬૨૦)';
     if (activeTab === 'drm') return 'Daily Revenue Memo (DRM - SBI)';
+    if (activeTab === 'chart') return 'Page 4: તારીખ મુજબ ચાર્ટ (લગેજ • ટોલટેક્ષ • દિવ્યાંગ • ધાબા)';
     return 'કેશિયર નોટ ગણતરી પત્રક (Denomination Tally)';
   };
 

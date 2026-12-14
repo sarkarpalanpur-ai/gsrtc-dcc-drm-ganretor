@@ -1,9 +1,10 @@
-import { DCCRecord } from '../types';
+import { DCCRecord, DateWiseChartRow } from '../types';
 import { calculateEnglishTotals, calculateGujaratiTotals, getNextDayDateString } from './defaultData';
 import { numberToIndianCurrencyWords, formatIndianInteger, formatIndianNumber } from './numberToWords';
 import { GSRTC_LOGO_BASE64 } from './logoBase64';
+import { loadSavedChartRows, sortChartRowsByDate, getMonthKey } from './dateWiseChart';
 
-export type PrintMode = 'dcc-en' | 'dcc-gu' | 'drm' | 'denomination' | 'all';
+export type PrintMode = 'dcc-en' | 'dcc-gu' | 'drm' | 'denomination' | 'chart' | 'all';
 
 export function generatePrintableHtml(record: DCCRecord, mode: PrintMode): string {
   const engTotals = calculateEnglishTotals(record);
@@ -591,10 +592,128 @@ export function generatePrintableHtml(record: DCCRecord, mode: PrintMode): strin
     </div>
   `;
 
+  const allChartRows: DateWiseChartRow[] =
+    typeof window !== 'undefined' ? sortChartRowsByDate(loadSavedChartRows()) : [];
+  const activeChartMonth =
+    typeof window !== 'undefined' ? localStorage.getItem('gsrtc_chart_month_filter') || 'ALL' : 'ALL';
+  const savedChartRows =
+    activeChartMonth !== 'ALL'
+      ? allChartRows.filter((r) => getMonthKey(r.date) === activeChartMonth)
+      : allChartRows;
+  const chartMonthLabel =
+    activeChartMonth !== 'ALL' ? `માસ: ${activeChartMonth}` : 'બધી તારીખ (All Dates)';
+  const chartTotals = savedChartRows.reduce(
+    (acc, r) => ({
+      luggage: acc.luggage + (Number(r.luggage) || 0),
+      toll: acc.toll + (Number(r.toll) || 0),
+      divyang: acc.divyang + (Number(r.divyang) || 0),
+      dhaba: acc.dhaba + (Number(r.dhaba) || 0),
+    }),
+    { luggage: 0, toll: 0, divyang: 0, dhaba: 0 }
+  );
+  const chartGrandTotal =
+    chartTotals.luggage + chartTotals.toll + chartTotals.divyang + chartTotals.dhaba;
+
+  const chartHtml = `
+    <div class="page">
+      <div>
+        <div style="border-bottom: 2px solid #000; padding: 10px 14px; background: #fff;">
+          <div style="display: flex; align-items: center; justify-content: center; gap: 14px;">
+            <img src="${GSRTC_LOGO_BASE64}" style="width: 52px; height: 52px; border-radius: 50%; object-fit: contain; border: 2px solid #000; padding: 2px; background: #fff; flex-shrink: 0;" alt="GSRTC Logo" />
+            <div style="text-align: center;">
+              <h2 style="margin: 0; font-size: 20px; font-weight: 900; color: #000;">
+                ગુજરાત રાજ્ય માર્ગ વાહન વ્યવહાર નિગમ, સુરત વિભાગ
+              </h2>
+              <h3 style="margin: 3px 0 0 0; font-size: 15px; font-weight: 800; color: #000;">
+                તારીખ મુજબ રજીસ્ટર ચાર્ટ (લગેજ • ટોલટેક્ષ • દિવ્યાંગ • ધાબા)
+              </h3>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: bold; margin-top: 8px; padding-top: 6px; border-top: 1px solid #000;">
+            <span>${record.division || 'સુરત વિભાગ'} • એસ.ટી. સુરત સીટી ડેપો-૨</span>
+            <span>${chartMonthLabel}</span>
+            <span>કુલ દિવસ: <span class="font-mono">${savedChartRows.length}</span></span>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr class="bg-gray-200" style="font-size: 12px;">
+              <th style="width: 36px; padding: 6px 2px;" class="text-center">ક્રમ</th>
+              <th style="width: 96px; padding: 6px 4px;" class="text-center">તારીખ (Date)</th>
+              <th style="padding: 6px 6px;" class="text-right">લગેજ<br/><span style="font-size: 10px;">(Luggage - 105)</span></th>
+              <th style="padding: 6px 6px;" class="text-right">ટોલટેક્ષ<br/><span style="font-size: 10px;">(Toll - 102 H)</span></th>
+              <th style="padding: 6px 6px;" class="text-right">દિવ્યાંગ<br/><span style="font-size: 10px;">(Divyang - 102 G)</span></th>
+              <th style="padding: 6px 6px;" class="text-right">ધાબા<br/><span style="font-size: 10px;">(Dhaba - 140 K)</span></th>
+              <th style="padding: 6px 6px;" class="text-right">કુલ<br/><span style="font-size: 10px;">(Total)</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            ${savedChartRows
+              .map((r, i) => {
+                const rowSum =
+                  (Number(r.luggage) || 0) +
+                  (Number(r.toll) || 0) +
+                  (Number(r.divyang) || 0) +
+                  (Number(r.dhaba) || 0);
+                return `
+                  <tr style="height: 24px;">
+                    <td class="text-center font-mono" style="font-size: 11.5px; padding: 3.5px 2px;">${i + 1}</td>
+                    <td class="text-center font-mono font-bold" style="font-size: 12px; padding: 3.5px 4px;">${r.date}</td>
+                    <td class="text-right font-mono font-bold" style="font-size: 12px; padding: 3.5px 6px;">${r.luggage > 0 ? formatIndianInteger(r.luggage) : ''}</td>
+                    <td class="text-right font-mono font-bold" style="font-size: 12px; padding: 3.5px 6px;">${r.toll > 0 ? formatIndianInteger(r.toll) : ''}</td>
+                    <td class="text-right font-mono font-bold" style="font-size: 12px; padding: 3.5px 6px;">${r.divyang > 0 ? formatIndianInteger(r.divyang) : ''}</td>
+                    <td class="text-right font-mono font-bold" style="font-size: 12px; padding: 3.5px 6px;">${r.dhaba > 0 ? formatIndianInteger(r.dhaba) : ''}</td>
+                    <td class="text-right font-mono font-bold" style="font-size: 12px; padding: 3.5px 6px;">${rowSum > 0 ? formatIndianInteger(rowSum) : ''}</td>
+                  </tr>
+                `;
+              })
+              .join('')}
+          </tbody>
+          <tfoot>
+            <tr class="bg-amber-50" style="font-size: 13px; font-weight: 900; border-top: 2px solid #000; border-bottom: 2px solid #000;">
+              <td colspan="2" class="text-center" style="padding: 6px;">કુલ સરવાળો (TOTAL)</td>
+              <td class="text-right font-mono" style="padding: 6px;">${formatIndianInteger(chartTotals.luggage)}</td>
+              <td class="text-right font-mono" style="padding: 6px;">${formatIndianInteger(chartTotals.toll)}</td>
+              <td class="text-right font-mono" style="padding: 6px;">${formatIndianInteger(chartTotals.divyang)}</td>
+              <td class="text-right font-mono" style="padding: 6px;">${formatIndianInteger(chartTotals.dhaba)}</td>
+              <td class="text-right font-mono" style="padding: 6px; color: #991b1b;">${formatIndianInteger(chartGrandTotal)}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div style="padding: 18px 16px 12px 16px; display: grid; grid-template-columns: 1fr 1fr 1fr; text-align: center; font-weight: bold; font-size: 12px;">
+        <div>
+          <div style="height: 32px;"></div>
+          <div style="border-top: 1px dashed #000; padding-top: 4px;">
+            <p style="margin: 0;">કેશીયર</p>
+            <p style="margin: 0; font-size: 10px; color: #475569;">એસ.ટી. સુરત સીટી-ડેપો-૨</p>
+          </div>
+        </div>
+        <div>
+          <div style="height: 32px;"></div>
+          <div style="border-top: 1px dashed #000; padding-top: 4px;">
+            <p style="margin: 0;">ટ્રાફિક સુપરવાઈઝર</p>
+            <p style="margin: 0; font-size: 10px; color: #475569;">એસ.ટી. સુરત સીટી-ડેપો-૨</p>
+          </div>
+        </div>
+        <div>
+          <div style="height: 32px;"></div>
+          <div style="border-top: 1px dashed #000; padding-top: 4px;">
+            <p style="margin: 0;">સિનિ. ડેપો મેનેજર 'એ'</p>
+            <p style="margin: 0; font-size: 10px; color: #475569;">એસ.ટી. સુરત સીટી ડેપો-૨</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
   let bodyContent = '';
   if (mode === 'dcc-en') bodyContent = englishHtml;
   else if (mode === 'dcc-gu') bodyContent = gujaratiHtml;
   else if (mode === 'drm') bodyContent = drmHtml;
+  else if (mode === 'chart') bodyContent = chartHtml;
   else if (mode === 'all') bodyContent = `${englishHtml}${gujaratiHtml}${drmHtml}`;
   else bodyContent = gujaratiHtml;
 
